@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contacto · Doña Cesa</title>
 <meta name="claude:search" content="Sitio web de una emprendedora que vende tartas caseras congeladas y envasadas al vacío. Tiene inicio con galería de fotos, catálogo con pestañas de precios por menor y por mayor, y página de contacto con botón de WhatsApp. Estilo cálido en tonos crema y marrón.">
-<meta name="description" content="Tartas caseras de Doña Cesa, congeladas y envasadas al vacío. Venta por mayor y por menor. Pedí por WhatsApp.">
+<meta name="description" content="Doña Cesa Congelados: tartas, tortilla de papa y chipá caseros, sin conservantes y envasados al vacío. Venta por mayor y por menor. Pedí por WhatsApp.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥧</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 <body>
 <header>
   <nav class="nav contenedor">
-    <a class="logo" href="index.html">Doña <span>Cesa</span></a>
+    <a class="logo" href="index.html"><img src="img/logo.jpg" alt="" width="56" height="56">Doña <span>Cesa</span></a>
     <ul>
       <li><a class="link" href="index.html">Inicio</a></li>
       <li><a class="link" href="catalogo.html">Catálogo y precios</a></li>
@@ -36,6 +36,8 @@
             <li><span class="icono">📍</span><div><strong>Zona de entrega</strong><br><span data-dato="zona"></span></div></li>
             <li><span class="icono">🕘</span><div><strong>Horario</strong><br><span data-dato="horario"></span></div></li>
             <li><span class="icono">📦</span><div><strong>Compra mayorista</strong><br><span data-dato="minimoMayorista"></span></div></li>
+            <li><span class="icono">💬</span><div><strong>WhatsApp</strong><br><span data-dato="telefono"></span></div></li>
+            <li><span class="icono">✉️</span><div><strong>Email</strong><br><a id="mail-link"></a></div></li>
             <li id="ig" hidden><span class="icono">📷</span><div><strong>Instagram</strong><br><a id="ig-link" target="_blank" rel="noopener"></a></div></li>
           </ul>
           <p style="margin-top:1.5rem"><a class="btn btn-wa" data-wa="¡Hola Doña Cesa! Quería hacer una consulta.">Escribinos por WhatsApp</a></p>
@@ -49,7 +51,7 @@
             <label for="tipo">Compra</label>
             <select id="tipo"><option>Por menor</option><option>Por mayor</option></select>
             <label for="pedido">¿Qué tartas y cuántas?</label>
-            <textarea id="pedido" required placeholder="Ej.: 2 de jamón y queso, 1 de verdura"></textarea>
+            <textarea id="pedido" required placeholder="Ej.: 2 tartas de jamón y queso, 1 de zapallitos y 1 docena de chipá"></textarea>
             <label for="barrio">Barrio / localidad</label>
             <input id="barrio" placeholder="Ej.: Caballito">
             <p><a class="btn btn-wa" id="enviar" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a></p>
@@ -63,6 +65,9 @@
   const form = document.getElementById("form-pedido");
   const enviar = document.getElementById("enviar");
   enviar.insertAdjacentHTML("afterbegin", ICONO_WA);
+  const mail = document.getElementById("mail-link");
+  mail.href = "mailto:" + NEGOCIO.email;
+  mail.textContent = NEGOCIO.email;
   if (NEGOCIO.instagram) {
     document.getElementById("ig").hidden = false;
     const a = document.getElementById("ig-link");
@@ -84,7 +89,7 @@
   form.addEventListener("submit", e => { e.preventDefault(); enviar.click(); });
 </script>
 <footer>
-  <div class="contenedor">© <span id="anio"></span> Doña Cesa · Tartas caseras congeladas y envasadas al vacío</div>
+  <div class="contenedor">© <span id="anio"></span> Doña Cesa Congelados · 100% casero, sin conservantes, envasados al vacío · <a href="https://www.instagram.com/dona.cesa/" target="_blank" rel="noopener">@dona.cesa</a></div>
 </footer>
 </body>
 </html>

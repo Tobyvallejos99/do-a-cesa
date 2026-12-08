@@ -15,6 +15,8 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;color:var(--cafe);line-height:1.15
 header{position:sticky;top:0;z-index:10;background:rgba(251,243,230,.95);backdrop-filter:blur(6px);border-bottom:1px solid #eadbc4}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;flex-wrap:wrap}
 .logo{font-family:"Fraunces",Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--cafe);text-decoration:none}
+.logo{display:flex;align-items:center;gap:.6rem}
+.logo img{border-radius:50%;object-fit:cover;object-position:top;width:56px;height:56px;border:2px solid var(--masa)}
 .logo span{color:var(--tostado)}
 .nav ul{list-style:none;display:flex;gap:.4rem;margin:0;padding:0;flex-wrap:wrap}
 .nav a.link{text-decoration:none;padding:.45rem .9rem;border-radius:999px;font-weight:700}
@@ -34,6 +36,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(251,243,230,.95);backdro
 .hero p.lead{font-size:1.2rem;color:var(--suave);max-width:34ch}
 .hero .acciones{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
 .hero img{border-radius:28px;box-shadow:var(--sombra)}
+.hero .foto-hero{width:100%;aspect-ratio:1/1;object-fit:cover;border:8px solid #F5A524}
 .etiqueta{display:inline-block;background:#f1e2c9;color:var(--tostado);font-weight:800;padding:.3rem .8rem;border-radius:999px;font-size:.85rem;margin-bottom:1rem}
 
 /* Secciones */

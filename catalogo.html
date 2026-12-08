@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo y precios · Doña Cesa</title>
 <meta name="claude:search" content="Sitio web de una emprendedora que vende tartas caseras congeladas y envasadas al vacío. Tiene inicio con galería de fotos, catálogo con pestañas de precios por menor y por mayor, y página de contacto con botón de WhatsApp. Estilo cálido en tonos crema y marrón.">
-<meta name="description" content="Tartas caseras de Doña Cesa, congeladas y envasadas al vacío. Venta por mayor y por menor. Pedí por WhatsApp.">
+<meta name="description" content="Doña Cesa Congelados: tartas, tortilla de papa y chipá caseros, sin conservantes y envasados al vacío. Venta por mayor y por menor. Pedí por WhatsApp.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥧</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 <body>
 <header>
   <nav class="nav contenedor">
-    <a class="logo" href="index.html">Doña <span>Cesa</span></a>
+    <a class="logo" href="index.html"><img src="img/logo.jpg" alt="" width="56" height="56">Doña <span>Cesa</span></a>
     <ul>
       <li><a class="link" href="index.html">Inicio</a></li>
       <li><a class="link activo" href="catalogo.html">Catálogo y precios</a></li>
@@ -28,7 +28,7 @@
 <main>
   <section>
     <div class="contenedor">
-      <div class="titulo-seccion"><h1>Catálogo y precios</h1><p>Precios por unidad. Elegí si comprás para tu casa o para revender.</p></div>
+      <div class="titulo-seccion"><h1>Catálogo y precios</h1><p>Tartas, tortilla y chipá congelados. Elegí si comprás para tu casa o para revender.</p></div>
       <div class="pestanas" role="tablist">
         <button class="pestana" role="tab" aria-selected="true" data-lista="minorista">Por menor</button>
         <button class="pestana" role="tab" aria-selected="false" data-lista="mayorista">Por mayor</button>
@@ -43,16 +43,16 @@
     document.querySelectorAll(".pestana").forEach(b => b.setAttribute("aria-selected", b.dataset.lista === lista));
     document.getElementById("aviso").textContent = lista === "mayorista"
       ? "Precio mayorista: " + NEGOCIO.minimoMayorista + " (podés combinar gustos)."
-      : "Precio por unidad para consumo particular.";
+      : "Precios para consumo particular.";
     const etiqueta = lista === "mayorista" ? "por mayor" : "por menor";
     document.getElementById("productos").innerHTML = TARTAS.map(t => `
       <article class="producto">
-        <img src="${t.foto}" alt="Tarta de ${t.nombre}" loading="lazy">
+        <img src="${t.foto}" alt="${t.nombre}" loading="lazy">
         <div class="info">
           <h3>${t.nombre}</h3>
           <p>${t.descripcion}</p>
-          <div class="precio">${formatoPrecio(t[lista])} <small>c/u</small></div>
-          <a class="btn btn-wa" href="${linkWhatsApp("¡Hola Doña Cesa! Quiero pedir tarta de " + t.nombre + " (" + etiqueta + ").")}" target="_blank" rel="noopener">${ICONO_WA} Pedir</a>
+          <div class="precio">${formatoPrecio(t[lista])} <small>${t.unidad || "c/u"}</small></div>
+          <a class="btn btn-wa" href="${linkWhatsApp("¡Hola Doña Cesa! Quiero pedir: " + t.nombre + " (" + etiqueta + ").")}" target="_blank" rel="noopener">${ICONO_WA} Pedir</a>
         </div>
       </article>`).join("");
     history.replaceState(null, "", "#" + lista);
@@ -61,7 +61,7 @@
   mostrar(location.hash === "#mayorista" ? "mayorista" : "minorista");
 </script>
 <footer>
-  <div class="contenedor">© <span id="anio"></span> Doña Cesa · Tartas caseras congeladas y envasadas al vacío</div>
+  <div class="contenedor">© <span id="anio"></span> Doña Cesa Congelados · 100% casero, sin conservantes, envasados al vacío · <a href="https://www.instagram.com/dona.cesa/" target="_blank" rel="noopener">@dona.cesa</a></div>
 </footer>
 </body>
 </html>
