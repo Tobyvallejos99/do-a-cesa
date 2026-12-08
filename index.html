@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doña Cesa · Tartas caseras congeladas</title>
+<meta name="claude:search" content="Sitio web de una emprendedora que vende tartas caseras congeladas y envasadas al vacío. Tiene inicio con galería de fotos, catálogo con pestañas de precios por menor y por mayor, y página de contacto con botón de WhatsApp. Estilo cálido en tonos crema y marrón.">
+<meta name="description" content="Tartas caseras de Doña Cesa, congeladas y envasadas al vacío. Venta por mayor y por menor. Pedí por WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥧</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<script src="datos.js"></script>
+<script src="comun.js"></script>
+</head>
+<body>
+<header>
+  <nav class="nav contenedor">
+    <a class="logo" href="index.html">Doña <span>Cesa</span></a>
+    <ul>
+      <li><a class="link activo" href="index.html">Inicio</a></li>
+      <li><a class="link" href="catalogo.html">Catálogo y precios</a></li>
+      <li><a class="link" href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="contenedor grid">
+      <div>
+        <span class="etiqueta">Hechas a mano · Congeladas · Al vacío</span>
+        <h1>Tartas caseras de Doña Cesa, listas para tu freezer</h1>
+        <p class="lead">Las cocinamos como en casa, las envasamos al vacío y las congelamos. Vos solo las calentás y a la mesa.</p>
+        <div class="acciones">
+          <a class="btn btn-wa" data-wa="¡Hola Doña Cesa! Quiero hacer un pedido de tartas.">Pedí por WhatsApp</a>
+          <a class="btn btn-sec" href="catalogo.html">Ver precios</a>
+        </div>
+      </div>
+      <img src="img/tarta-1.svg" alt="Tarta casera de Doña Cesa" width="400" height="300">
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <div class="titulo-seccion"><h2>¿Por qué nuestras tartas?</h2></div>
+      <div class="beneficios">
+        <div class="tarjeta"><div class="icono">👩‍🍳</div><h3>Caseras de verdad</h3><p>Masa y rellenos hechos a mano, con ingredientes frescos.</p></div>
+        <div class="tarjeta"><div class="icono">❄️</div><h3>Congeladas al vacío</h3><p>Se conservan mucho más y mantienen el sabor del primer día.</p></div>
+        <div class="tarjeta"><div class="icono">⏱️</div><h3>Listas en minutos</h3><p>Del freezer al horno. Ideal para la semana o para tener siempre a mano.</p></div>
+        <div class="tarjeta"><div class="icono">📦</div><h3>Por mayor y por menor</h3><p>Para tu casa o para revender en tu negocio, con precio especial.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <div class="titulo-seccion"><h2>Nuestras tartas</h2><p>Mirá cómo quedan</p></div>
+      <div class="galeria" id="galeria"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <div class="titulo-seccion"><h2>¿Cómo pedir?</h2></div>
+      <div class="pasos">
+        <div class="paso"><h3>Elegí tus tartas</h3><p>Mirá el <a href="catalogo.html">catálogo</a> con precios por menor y por mayor.</p></div>
+        <div class="paso"><h3>Escribinos por WhatsApp</h3><p>Contanos qué gustos y cuántas querés.</p></div>
+        <div class="paso"><h3>Coordinamos la entrega</h3><p>Te avisamos día y lugar. Zona: <span data-dato="zona"></span>.</p></div>
+        <div class="paso"><h3>Al freezer y listo</h3><p>Cuando quieras, al horno y a disfrutar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <div class="banda">
+        <h2>¿Tenés un negocio?</h2>
+        <p>Vendé nuestras tartas en tu almacén, rotisería o kiosco. Precio mayorista <span data-dato="minimoMayorista"></span>.</p>
+        <a class="btn btn-wa" data-wa="¡Hola Doña Cesa! Quiero consultar por precios mayoristas.">Consultar precio mayorista</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  document.getElementById("galeria").innerHTML = GALERIA.map(g =>
+    `<figure><img src="${g.foto}" alt="${g.texto}" loading="lazy"><figcaption>${g.texto}</figcaption></figure>`
+  ).join("");
+</script>
+<footer>
+  <div class="contenedor">© <span id="anio"></span> Doña Cesa · Tartas caseras congeladas y envasadas al vacío</div>
+</footer>
+</body>
+</html>
